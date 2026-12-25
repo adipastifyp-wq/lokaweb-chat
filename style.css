@@ -1,0 +1,29 @@
+:root{--bg:#eef3f1;--card:#fff;--ink:#12302b;--brand:#0b6e5f;--mine:#cdeee2;--line:#cfdcd8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d1a;--card:#152a26;--ink:#e3f0ec;--brand:#3bb79f;--mine:#1d4a40;--line:#2b463f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--card);border-bottom:3px solid var(--brand)}
+h1{font-size:18px;margin:0;flex:1}
+main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:720px;margin:auto}
+.box{padding:24px;display:flex;flex-direction:column;gap:12px}
+input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px}
+button{cursor:pointer}.primary{background:var(--brand);color:var(--bg);border:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#log,#list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{align-self:flex-start;max-width:82%;padding:8px 12px;border-radius:4px 16px 16px 16px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;animation:in .2s ease-out}
+.msg.mine{align-self:flex-end;background:var(--mine);border-radius:16px 4px 16px 16px}
+.msg img,.msg video,.msg audio{max-width:100%;display:block}.msg a{color:inherit}
+small{display:block;opacity:.65;font-size:12px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#bar{display:flex;gap:6px;padding:8px}#text{flex:1;min-width:0;resize:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.rec{background:#b3261e;color:#fff}#note{text-align:center;font-size:13px;min-height:20px}
+#list button{text-align:left;flex-shrink:0}
+#chart{display:flex;gap:8px;align-items:flex-end;padding:0 24px}#chart span{flex:1;text-align:center;font-size:12px}
+#chart div{background:var(--brand);border-radius:4px 4px 0 0;animation:grow .4s ease-out;transform-origin:bottom}
+#admins{overflow:auto}#admins .box{padding:0}
+@keyframes grow{from{transform:scaleY(0)}}
+button{transition:transform .1s}button:active{transform:scale(.95)}
+#chat:not([hidden]),#admins:not([hidden]),#list button{animation:in .2s ease-out}
+.rec{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
